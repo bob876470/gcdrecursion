@@ -1,0 +1,55 @@
+import java.util.Scanner;
+
+public class RationalNumber {
+    private int numerator;
+    private int denominator;
+
+    // Constructor
+    public RationalNumber(int numerator, int denominator) {
+        this.numerator = numerator;
+        this.denominator = denominator;
+    }
+
+    // Recursive method to compute GCD using Euclid's algorithm
+    public int gcd(int a, int b) {
+        if (b == 0) {
+            return a;
+        }
+        return gcd(b, a % b);
+    }
+
+    // Method to get the GCD of the current rational number's numerator and denominator
+    public int getGCD() {
+        return gcd(Math.abs(numerator), Math.abs(denominator));
+    }
+
+    // Optional: toString method for nice output
+    @Override
+    public String toString() {
+        return numerator + "/" + denominator;
+    }
+
+    // Driver program (main method)
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        // Prompt user for numerator
+        System.out.print("Enter positive integer as numerator: ");
+        int num = scanner.nextInt();
+
+        // Prompt user for denominator
+        System.out.print("Enter positive integer as denominator: ");
+        int den = scanner.nextInt();
+
+        // Create RationalNumber object
+        RationalNumber rational = new RationalNumber(num, den);
+
+        // Compute GCD using the recursive gcd method
+        int gcdValue = rational.getGCD();
+
+        // Print result in the exact format requested
+        System.out.println("Greatest common denominator of " + rational + " is " + gcdValue);
+
+        scanner.close();
+    }
+}
